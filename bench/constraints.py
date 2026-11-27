@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """
 Benchmarks the constraint pipeline: steps constrained scenes for a fixed number of frames and reports
 the time per frame, the share spent in the constraint solver, and how well the constraints are held.
@@ -28,24 +27,22 @@ from dataclasses import dataclass, field
 from math import cos, sin
 from pathlib import Path
 
-from gravity.math.vector import Vector2
-from gravity.rigid_body_systems.rigid_body import RigidBody
-from gravity.rigid_body_systems.generic_rigid_body_system import GenericRigidBodySystem
-from gravity.force_generators.gravity_force_generator import GravityForceGenerator
+from gravity.constraint_solvers.constraint_solver import ConstraintSolver
+from gravity.constraint_solvers.ngs_constraint_solver import NgsConstraintSolver
 from gravity.constraints.constraint import Constraint
 from gravity.constraints.distance_constraint import DistanceConstraint
 from gravity.constraints.fixed_position_constraint import FixedPositionConstraint
-from gravity.constraint_solvers.constraint_solver import ConstraintSolver
-from gravity.constraint_solvers.ngs_constraint_solver import NgsConstraintSolver
-from gravity.constraint_solvers.ldl_constraint_solver import LdlConstraintSolver
+from gravity.force_generators.gravity_force_generator import GravityForceGenerator
+from gravity.math.vector import Vector2
 from gravity.ode_solvers.rk4_ode_solver import Rk4OdeSolver
+from gravity.rigid_body_systems.generic_rigid_body_system import GenericRigidBodySystem
+from gravity.rigid_body_systems.rigid_body import RigidBody
 
 FPS = 60
 STEPS = 4
 
 SOLVERS: dict[str, Callable[[], ConstraintSolver]] = {
     "ngs": lambda: NgsConstraintSolver(iterations=20, position_iterations=10),
-    "ldl": LdlConstraintSolver,
 }
 
 
